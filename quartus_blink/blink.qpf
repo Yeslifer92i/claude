@@ -1,0 +1,9 @@
+QUARTUS_VERSION = "20.1"
+DATE = "2026/07/22 00:00:00"
+
+# -------------------------------------------------------------------
+# Quartus Project File (.qpf) - projet "blink"
+# Compatible Quartus Prime (Lite/Standard) 13.x et superieur.
+# -------------------------------------------------------------------
+
+PROJECT_REVISION = "blink"

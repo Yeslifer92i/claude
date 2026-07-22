@@ -1,0 +1,60 @@
+# ===================================================================
+#  blink.qsf - Quartus Settings File
+#  Projet : blink  |  Cible : Altera/Intel Cyclone IV E
+# ===================================================================
+
+# ---- Composant cible ------------------------------------------------
+# EP4CE6E22C8N = Cyclone IV E, 6K LE, boitier 144-EQFP, grade C8.
+# >>> REMPLACE par ta reference exacte si differente <<<
+#     (ex: EP4CE10E22C8N, EP4CE15F23C8N, EP4CE22F17C8N ...)
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE6E22C8N
+
+# ---- Revision / fichiers de design ----------------------------------
+set_global_assignment -name TOP_LEVEL_ENTITY blink
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 20.1
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name VERILOG_FILE blink.v
+set_global_assignment -name SDC_FILE blink.sdc
+
+# ---- Options generales ----------------------------------------------
+set_global_assignment -name DEVICE_FILTER_PACKAGE EQFP
+set_global_assignment -name DEVICE_FILTER_PIN_COUNT 144
+set_global_assignment -name DEVICE_FILTER_SPEED_GRADE 8
+
+# Mets les broches NON utilisees en entree tri-state (securite materielle)
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+
+# Configuration de la flash serie (EPCS) -> necessaire pour le .pof
+# Voltage d'E/S par defaut du banc de config
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+
+# =====================================================================
+#  ASSIGNATION DES BROCHES  (PIN ASSIGNMENTS)
+# ---------------------------------------------------------------------
+#  !!! IMPORTANT !!!
+#  Les broches ci-dessous correspondent a une carte tres repandue de
+#  type "RZ-EasyFPGA A2.2 / EP4CE6E22C8N" (horloge 50 MHz).
+#  ELLES DOIVENT ETRE VERIFIEES CONTRE LE SCHEMA DE TA CARTE.
+#  Une mauvaise broche = ca ne clignote pas (mais n'abime rien tant
+#  que RESERVE_ALL_UNUSED_PINS est en tri-state).
+# =====================================================================
+
+# Horloge 50 MHz
+set_location_assignment PIN_23  -to clk
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk
+
+# Reset actif bas (bouton). Si ta carte n'en a pas, laisse-le : la
+# broche est cablee mais tu peux forcer rst_n a 1 (voir README).
+set_location_assignment PIN_25  -to rst_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to rst_n
+
+# 4 LED
+set_location_assignment PIN_87  -to led[0]
+set_location_assignment PIN_86  -to led[1]
+set_location_assignment PIN_85  -to led[2]
+set_location_assignment PIN_84  -to led[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[3]
